@@ -10,7 +10,7 @@ from api.video_stats import (
     save_to_json)
 
 from datawarehouse.dwh import staging_table, core_table
-from data_quality.soda import yt_elt_data_quality
+from data_quality.soda import data_quality
 
 # Define local tz
 local_tz = pendulum.timezone('Asia/Manila')
@@ -88,8 +88,8 @@ with DAG(
 ) as dag_quality:
     
     # Define tasks
-        soda_validate_staging = yt_elt_data_quality(staging_schema)
-        soda_validate_core = yt_elt_data_quality(core_schema)
+        soda_validate_staging = data_quality(staging_schema)
+        soda_validate_core = data_quality(core_schema)
 
     # Define dependencies
         soda_validate_staging >> soda_validate_core
