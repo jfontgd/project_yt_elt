@@ -54,25 +54,25 @@ jobs:
       ELT_DATABASE_PASSWORD: ${{ secrets.ELT_DATABASE_PASSWORD }}
       ELT_DATABASE_USERNAME: ${{ secrets.ELT_DATABASE_USERNAME }}
       FERNET_KEY: ${{ secrets.FERNET_KEY }}
-      METADATA_DATABASE_NAME: ${{ secrets.META_DATA_DATABASE_NAME }}
-      METADATA_DATABASE_PASSWORD: ${{ secrets.META_DATA_DATABASE_PASSWORD }}
-      METADATA_DATABASE_USERNAME: ${{ secrets.META_DATA_DATABASE_USERNAME }}
+      METADATA_DATABASE_NAME: ${{ secrets.METADATA_DATABASE_NAME }}
+      METADATA_DATABASE_PASSWORD: ${{ secrets.METADATA_DATABASE_PASSWORD }}
+      METADATA_DATABASE_USERNAME: ${{ secrets.METADATA_DATABASE_USERNAME }}
       POSTGRES_CONN_HOST: ${{ secrets.POSTGRES_CONN_HOST }}
       POSTGRES_CONN_PASSWORD: ${{ secrets.POSTGRES_CONN_PASSWORD }}
       POSTGRES_CONN_PORT: ${{ secrets.POSTGRES_CONN_PORT }}
       POSTGRES_CONN_USERNAME: ${{ secrets.POSTGRES_CONN_USERNAME }}
       AIRFLOW_UID: ${{ vars.AIRFLOW_UID }}
-      CHANNEL_ID: ${{ vars.CHANNEL_ID }}
+      CHANNEL_HANDLE: ${{ vars.CHANNEL_HANDLE }}
       DOCKERHUB_NAMESPACE: ${{ vars.DOCKERHUB_NAMESPACE }}
       DOCKERHUB_REPOSITORY: ${{ vars.DOCKERHUB_REPOSITORY }}
       DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
-      DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_PASSWORD }}
+      DOCKERHUB_PASSWORD: ${{ secrets.DOCKERHUB_SECRET }}
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Get changed files
       id: changed-files-tests
-      uses: tj-actions/changed-files@v45
+      uses: tj-actions/changed-files@v47
       with:
           files: |
                 dags/**
